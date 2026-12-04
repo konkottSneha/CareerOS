@@ -1,0 +1,745 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile and academic background.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the student."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Student full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Student email address."
+        },
+        "educationLevel": {
+          "type": "string",
+          "enum": ["High School", "Diploma", "Undergraduate", "Postgraduate"],
+          "description": "Current education tier."
+        },
+        "institutionName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "School or college name."
+        },
+        "courseBranch": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Major, stream, or branch."
+        },
+        "currentYear": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Current year or grade of study."
+        },
+        "careerInterests": {
+          "type": "array",
+          "description": "Selected career interest categories (max 12)."
+        },
+        "targetCareer": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Primary target career role."
+        },
+        "weeklyHoursAvailable": {
+          "type": "number",
+          "description": "Weekly study hours available."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional student bio."
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional LinkedIn URL."
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional GitHub URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "educationLevel",
+        "institutionName",
+        "courseBranch",
+        "currentYear",
+        "careerInterests",
+        "targetCareer",
+        "weeklyHoursAvailable",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Student career assessment responses and Gemini AI analysis.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "answers": {
+          "type": "object",
+          "description": "Structured map of assessment responses."
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Identified strengths."
+        },
+        "areasForImprovement": {
+          "type": "array",
+          "description": "Areas for growth."
+        },
+        "skillsToDevelop": {
+          "type": "array",
+          "description": "Recommended skills to learn."
+        },
+        "suggestedNextSteps": {
+          "type": "array",
+          "description": "Concrete next actions."
+        },
+        "summaryNote": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "disclaimerAccepted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "answers",
+        "strengths",
+        "areasForImprovement",
+        "skillsToDevelop",
+        "suggestedNextSteps",
+        "disclaimerAccepted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CareerRecommendation": {
+      "title": "CareerRecommendation",
+      "description": "Saved career paths and AI career recommendations for a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "source": {
+          "type": "string",
+          "enum": ["ai_assessment", "career_discovery"]
+        },
+        "matchReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "matchScore": {
+          "type": "number"
+        },
+        "requiredSkills": {
+          "type": "array"
+        },
+        "isSaved": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "careerTitle",
+        "category",
+        "source",
+        "matchReason",
+        "isSaved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Roadmap": {
+      "title": "Roadmap",
+      "description": "Personalized Gemini-generated career roadmap with interactive milestones.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetCareer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "educationLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "weeklyHours": {
+          "type": "number"
+        },
+        "shortTermGoals": { "type": "array" },
+        "mediumTermGoals": { "type": "array" },
+        "longTermGoals": { "type": "array" },
+        "technicalSkills": { "type": "array" },
+        "programmingLanguages": { "type": "array" },
+        "toolsAndTechnologies": { "type": "array" },
+        "recommendedProjects": { "type": "array" },
+        "coursesAndCertifications": { "type": "array" },
+        "internshipPrep": { "type": "array" },
+        "placementPrep": { "type": "array" },
+        "milestones": { "type": "array" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "targetCareer",
+        "educationLevel",
+        "weeklyHours",
+        "shortTermGoals",
+        "mediumTermGoals",
+        "longTermGoals",
+        "technicalSkills",
+        "programmingLanguages",
+        "toolsAndTechnologies",
+        "recommendedProjects",
+        "coursesAndCertifications",
+        "internshipPrep",
+        "placementPrep",
+        "milestones",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Tracked skill proficiency and learning hours.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "proficiency": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced", "Expert"]
+        },
+        "hoursLogged": {
+          "type": "number"
+        },
+        "targetHours": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "proficiency",
+        "hoursLogged",
+        "targetHours",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningResource": {
+      "title": "LearningResource",
+      "description": "Student-tracked course, YouTube tutorial, documentation, or practice link.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "resourceType": {
+          "type": "string",
+          "enum": ["Course", "YouTube", "Documentation", "Practice"]
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isVerified": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Not Started", "In Progress", "Completed"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "level",
+        "resourceType",
+        "url",
+        "isVerified",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Student portfolio project entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2500
+        },
+        "technologies": {
+          "type": "array"
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 350
+        },
+        "liveDemoUrl": {
+          "type": "string",
+          "maxLength": 350
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Planned", "In Progress", "Completed"]
+        },
+        "isShowcased": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "description",
+        "technologies",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Resume": {
+      "title": "Resume",
+      "description": "Structured student resume document with AI enhancement feedback.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "portfolioUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "careerObjective": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "educationSummary": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "technicalSkills": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "projectsSummary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "internshipsSummary": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "certificationsSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "achievementsSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "aiFeedback": {
+          "type": "string",
+          "maxLength": 6000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "fullName",
+        "email",
+        "careerObjective",
+        "educationSummary",
+        "technicalSkills",
+        "projectsSummary",
+        "internshipsSummary",
+        "certificationsSummary",
+        "achievementsSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "AI Career Mentor chat message persisted per student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "role", "content", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Earned milestones, badges, certifications, and learning streaks.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Milestone", "Project", "Certification", "Skill", "Streak"]
+        },
+        "badgeCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "earnedAtLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "description",
+        "category",
+        "badgeCode",
+        "earnedAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProgressEntry": {
+      "title": "ProgressEntry",
+      "description": "Weekly study activity and milestone progress log.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "hoursStudied": {
+          "type": "number"
+        },
+        "tasksCompleted": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "weekLabel",
+        "hoursStudied",
+        "tasksCompleted",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile documents keyed by Auth UID."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Student career assessment submissions and AI analyses."
+    },
+    "/career_recommendations/{recommendationId}": {
+      "schema": { "$ref": "#/entities/CareerRecommendation" },
+      "description": "Saved careers and AI career recommendations per student."
+    },
+    "/roadmaps/{roadmapId}": {
+      "schema": { "$ref": "#/entities/Roadmap" },
+      "description": "Personalized career roadmaps and interactive milestones."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/Skill" },
+      "description": "Student skills and proficiency tracking."
+    },
+    "/learning_resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/LearningResource" },
+      "description": "Tracked courses, videos, documentation, and practice platforms."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Student portfolio projects."
+    },
+    "/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/Resume" },
+      "description": "Student resumes and AI feedback."
+    },
+    "/chat_history/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "AI Career Mentor conversation turns per student."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Student milestones, badges, certifications, and streaks."
+    },
+    "/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/ProgressEntry" },
+      "description": "Weekly learning logs and activity progress."
+    }
+  }
+}
